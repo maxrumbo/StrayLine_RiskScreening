@@ -197,11 +197,12 @@ class RiskEngine:
         contrib = self._contributions(work, raw, score)
 
         out = df.copy()
-        out["RiskScore"] = np.round(score).astype(int)
-        out["RiskLevel"] = [level_from_score(s) for s in score]
+        rounded = np.round(score).astype(int)
+        out["RiskScore"] = rounded
+        out["RiskLevel"] = [level_from_score(int(s)) for s in rounded]
         reasons, top_factors = [], []
         for i in range(len(work)):
-            if score[i] < MEDIUM_THRESHOLD or contrib[i].max() <= 0:
+            if rounded[i] < MEDIUM_THRESHOLD or contrib[i].max() <= 0:
                 reasons.append("Tidak ada yang menonjol")
                 top_factors.append("")
             else:
@@ -234,9 +235,10 @@ class RiskEngine:
         )
         raw = self._raw(row)
         score = float(self._calibrate(raw)[0])
+        rounded_score = int(round(score))
         pct = float(self._percentile(raw)[0])
         contrib = self._contributions(row, raw, np.array([score]))[0]
-        level = level_from_score(score)
+        level = level_from_score(rounded_score)
 
         factors = []
         for j in np.argsort(contrib)[::-1]:
@@ -253,7 +255,7 @@ class RiskEngine:
             )
 
         return {
-            "score": int(round(score)),
+            "score": rounded_score,
             "level": level,
             "percentile": pct,
             "factors": factors[:4],

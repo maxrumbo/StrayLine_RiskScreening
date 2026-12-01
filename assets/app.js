@@ -133,7 +133,7 @@ function renderHatchedDonut(ov) {
                 stroke-width="24" stroke-linecap="round"
                 stroke-dasharray="${lMid.toFixed(1)} ${circ.toFixed(1)}"
                 stroke-dashoffset="${offMid.toFixed(1)}" />
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#6eb974"
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e57368"
                 stroke-width="24" stroke-linecap="round"
                 stroke-dasharray="${lHigh.toFixed(1)} ${circ.toFixed(1)}"
                 stroke-dashoffset="${offHigh.toFixed(1)}" />
@@ -148,7 +148,7 @@ function renderHatchedDonut(ov) {
   $("#home-donut-legend").innerHTML = `
     <span class="legend-item"><span class="dot low"></span>Aman <b>${ov.shares.low}%</b></span>
     <span class="legend-item"><span class="dot mid"></span>Perlu dicek <b>${ov.shares.mid}%</b></span>
-    <span class="legend-item"><span class="dot sage"></span>Mencurigakan <b>${ov.shares.high}%</b></span>
+    <span class="legend-item"><span class="dot high"></span>Mencurigakan <b>${ov.shares.high}%</b></span>
   `;
 }
 
@@ -492,6 +492,10 @@ async function loadSampleBatch() {
 
 async function uploadBatchFile(file) {
   if (!file) return;
+  if (!file.name.toLowerCase().endsWith(".csv")) {
+    showToast("Format file wajib .csv");
+    return;
+  }
   $("#dropzone-label").textContent = `Memeriksa ${file.name}...`;
   const fd = new FormData();
   fd.append("file", file);
@@ -508,7 +512,7 @@ async function uploadBatchFile(file) {
     renderBatch();
     showToast(`${data.total.toLocaleString("id-ID")} transaksi selesai diperiksa.`);
   } catch (err) {
-    $("#dropzone-label").textContent = "Tarik & lepas file CSV di sini, atau klik untuk memilih";
+    $("#dropzone-label").textContent = "Tarik & lepas file .csv di sini, atau klik untuk memilih";
     showToast(err.message);
   }
 }
@@ -584,7 +588,6 @@ async function loadOverview() {
   state.overview = ov;
 
   // Hydrate Bento Home cards
-  $("#top-ref-count").textContent = ov.total.toLocaleString("id-ID");
   $("#hero-volume").textContent = fmtMoney(ov.total_volume);
   $("#hero-safety").textContent = `${Math.round(ov.shares.low)}% transaksi aman dari ${ov.total.toLocaleString("id-ID")} data acuan`;
   $("#hero-flagged-line").textContent = `${ov.counts.high} Mencurigakan · ${ov.counts.mid} Perlu dicek`;
@@ -620,7 +623,7 @@ async function init() {
     el.addEventListener("click", () => switchView(el.dataset.nav));
   });
 
-  // Global search filters home feed live (and jumps to batch on Enter if batch exists)
+  // Global search filters home feed live (and syncs with batch search if loaded)
   $("#global-search").addEventListener("input", (e) => {
     renderHomeFeed(e.target.value);
     if (state.batchData) {
