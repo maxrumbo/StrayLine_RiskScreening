@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strayline — Catch what strays before it clears.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="alternate icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Bar (Matches Reference: Brand + Pill Search + Warm Cream Pill CTA) -->
+    <header class="topbar">
+      <button type="button" class="brand" data-nav="home" aria-label="Strayline Home">
+        <img src="/assets/logo.svg" alt="Strayline" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">Strayline</span>
+          <span class="brand-sub">Risk Screening</span>
+        </span>
+      </button>
+
+      <div class="top-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" id="global-search" placeholder="Cari transaksi, kota, atau alasan..." />
+      </div>
+
+      <div class="topbar-right">
+        <span class="ref-chip tnum"><span class="live-dot"></span><span id="top-ref-count">2.399</span> ref</span>
+        <button type="button" class="btn btn-cream btn-sm" data-nav="batch">Upload CSV</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Floating Pill Icon Rail (Left) -->
+      <aside class="rail" aria-label="Navigasi utama">
+        <div class="rail-pill">
+          <button type="button" class="rail-btn active" data-nav="home" data-tip="Dashboard" aria-label="Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          </button>
+          <button type="button" class="rail-btn" data-nav="cek" data-tip="Cek Transaksi" aria-label="Cek Transaksi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </button>
+          <button type="button" class="rail-btn" data-nav="batch" data-tip="Cek Banyak (CSV)" aria-label="Cek Banyak CSV">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <line x1="9" y1="10" x2="9" y2="20" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rail-pill">
+          <button type="button" class="rail-btn" data-nav="insights" data-tip="Analitik" aria-label="Analitik">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </button>
+          <button type="button" class="rail-btn" data-nav="about" data-tip="Tentang" aria-label="Tentang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Area -->
+      <main>
+        <!-- ==================== VIEW 1: BENTO DASHBOARD ==================== -->
+        <section id="view-home" class="view active">
+          <div class="bento-home">
+            <!-- Left Tall Bento Card: Stacked Sage Card + Live Feed -->
+            <div class="bento-card bento-left-tall">
+              <div class="card-stack">
+                <div class="hero-green-card">
+                  <div class="hgc-top">
+                    <span class="hgc-mark">Strayline Shield</span>
+                    <button type="button" class="hgc-plus" data-nav="cek" title="Cek transaksi baru">+</button>
+                  </div>
+                  <div class="hgc-metric tnum" id="hero-volume">$714,218</div>
+                  <div class="hgc-sub" id="hero-safety">80% transaksi aman dari 2.399 data acuan</div>
+                  <div class="hgc-foot tnum">
+                    <span id="hero-flagged-line">167 Mencurigakan · 324 Perlu dicek</span>
+                    <span>LIVE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="feed-head">
+                <h3>Transaksi Sorotan</h3>
+                <button type="button" class="link-soft" data-nav="batch">Lihat semua →</button>
+              </div>
+              <div class="feed-list" id="home-feed"></div>
+            </div>
+
+            <!-- Middle-Top Bento Card: Signature Hatched Donut Ring -->
+            <div class="bento-card">
+              <div class="bento-head">
+                <div class="bento-title-wrap">
+                  <span class="icon-circle" style="pointer-events:none;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                      <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                    </svg>
+                  </span>
+                  <h2 class="bento-title">Sebaran Risiko</h2>
+                </div>
+                <button type="button" class="icon-circle" data-nav="insights" title="Buka Analitik">↗</button>
+              </div>
+
+              <div class="donut-wrap" id="home-donut"></div>
+              <div class="donut-legend" id="home-donut-legend"></div>
+            </div>
+
+            <!-- Right-Top Bento Card: Interactive Quick Check (Exchange Card Style) -->
+            <div class="bento-card">
+              <div class="qc-stack">
+                <div class="qc-box">
+                  <div class="qc-label">
+                    <span>Nilai transaksi</span>
+                    <span id="qc-login-hint">1× login · 110 dtk</span>
+                  </div>
+                  <div class="qc-row">
+                    <button type="button" class="qc-pill-btn" id="qc-login-cycle">Login: 1×</button>
+                    <input type="number" id="qc-amount" class="qc-num-input tnum" value="210" min="0" step="10" aria-label="Nilai transaksi" />
+                  </div>
+                </div>
+
+                <button type="button" class="qc-swap-badge" id="qc-run-icon" title="Hitung ulang skor">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+
+                <div class="qc-box">
+                  <div class="qc-label">
+                    <span>Saldo &amp; hasil cepat</span>
+                    <span class="badge low" id="qc-status-badge">Aman · 0</span>
+                  </div>
+                  <div class="qc-row">
+                    <span class="field-hint" style="font-size:0.8rem;">Saldo ($)</span>
+                    <input type="number" id="qc-balance" class="qc-num-input tnum" value="4700" min="0" step="50" aria-label="Saldo rekening" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="qc-presets" id="qc-presets"></div>
+
+              <button type="button" class="btn btn-cream btn-full" id="qc-open-full">Lihat Analisis Lengkap</button>
+            </div>
+
+            <!-- Bottom-Right Wide Bento Card: Rounded Vertical Bars -->
+            <div class="bento-card bento-wide">
+              <div class="bento-head" style="margin-bottom:8px;">
+                <div>
+                  <h2 class="bento-title">Tingkat Transaksi Ditandai per Nominal</h2>
+                  <p class="bento-sub">Persentase transaksi berstatus Perlu dicek atau Mencurigakan pada tiap rentang nilai.</p>
+                </div>
+                <button type="button" class="icon-circle" data-nav="insights" title="Detail Analitik">↗</button>
+              </div>
+
+              <div class="wide-stat-row">
+                <div class="wide-stat-num tnum" id="wide-flagged-count">491 Ditandai</div>
+                <span class="sand-pill tnum" id="wide-flagged-pill">20.5% perlu perhatian</span>
+              </div>
+
+              <div class="vbars" id="home-vbars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: CEK TRANSAKSI (FULL) ==================== -->
+        <section id="view-cek" class="view">
+          <div class="workspace">
+            <div class="bento-card">
+              <h2 class="bento-title" style="font-size:1.15rem;">Cek Transaksi Detail</h2>
+              <p class="bento-sub">Isi 4 data utama atau klik salah satu contoh cepat untuk melihat penjelasan lengkapnya.</p>
+
+              <div class="preset-strip" id="preset-strip"></div>
+
+              <form id="assess-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="f-amount"><span>Nilai transaksi</span><span class="field-hint">$100–$400 biasa</span></label>
+                    <div class="input-wrap">
+                      <span class="input-prefix">$</span>
+                      <input id="f-amount" class="input has-prefix tnum" type="number" step="0.01" min="0" value="210" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="f-balance"><span>Saldo rekening</span><span class="field-hint">Sebelum transaksi</span></label>
+                    <div class="input-wrap">
+                      <span class="input-prefix">$</span>
+                      <input id="f-balance" class="input has-prefix tnum" type="number" step="0.01" min="0" value="4700" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-duration"><span>Lama transaksi</span><span class="field-hint">Biasanya 60–160 detik</span></label>
+                  <div class="range-row">
+                    <input id="f-duration" class="slider" type="range" min="5" max="300" step="1" value="110" />
+                    <span class="range-val tnum" id="duration-display">110 dtk</span>
+                  </div>
+                  <div class="range-bounds"><span>5 detik (cepat)</span><span>300 detik (5 menit)</span></div>
+                </div>
+
+                <div class="field">
+                  <label><span>Jumlah percobaan login</span><span class="field-hint">Normalnya 1 kali</span></label>
+                  <div class="segmented" id="login-segmented" role="radiogroup">
+                    <button type="button" class="seg-btn active" data-login="1">1</button>
+                    <button type="button" class="seg-btn" data-login="2">2</button>
+                    <button type="button" class="seg-btn" data-login="3">3</button>
+                    <button type="button" class="seg-btn" data-login="4">4</button>
+                    <button type="button" class="seg-btn" data-login="5">5</button>
+                  </div>
+                </div>
+
+                <details class="disclosure">
+                  <summary>Keterangan tambahan (opsional)</summary>
+                  <div class="disclosure-body">
+                    <div class="field" style="margin-top:12px;">
+                      <label for="f-age"><span>Usia nasabah</span><span class="field-hint">Memengaruhi skor</span></label>
+                      <div class="range-row">
+                        <input id="f-age" class="slider" type="range" min="18" max="80" step="1" value="45" />
+                        <span class="range-val tnum" id="age-display">45 thn</span>
+                      </div>
+                    </div>
+                    <p class="disclosure-note">Jalur, jenis, dan kota hanya dipakai sebagai keterangan hasil, tidak mengubah skor.</p>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="f-channel"><span>Lewat mana</span></label>
+                        <select id="f-channel" class="select"></select>
+                      </div>
+                      <div class="field">
+                        <label for="f-type"><span>Jenis transaksi</span></label>
+                        <select id="f-type" class="select"></select>
+                      </div>
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="f-location"><span>Kota</span></label>
+                      <select id="f-location" class="select"></select>
+                    </div>
+                  </div>
+                </details>
+
+                <button type="submit" class="btn btn-cream btn-full" id="btn-assess">Cek Transaksi Sekarang</button>
+              </form>
+            </div>
+
+            <div>
+              <div id="result-panel">
+                <div class="result-empty">
+                  <div class="empty-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <h3>Hasil pemeriksaan akan tampil di sini</h3>
+                  <p>Isi detail transaksi di sebelah kiri lalu tekan <strong>Cek Transaksi Sekarang</strong>, atau klik salah satu contoh cepat.</p>
+                </div>
+              </div>
+
+              <div class="bento-card history-card hidden" id="session-history-card">
+                <h3 class="bento-title">Riwayat keputusan sesi ini</h3>
+                <p class="bento-sub">Catatan sementara di browser Anda selama demo berlangsung.</p>
+                <div class="history-list" id="session-history-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CEK BANYAK (CSV) ==================== -->
+        <section id="view-batch" class="view">
+          <div class="bento-card" style="margin-bottom:18px;">
+            <h2 class="bento-title" style="font-size:1.15rem;">Periksa Banyak Transaksi (CSV)</h2>
+            <p class="bento-sub" style="margin-bottom:16px;">Unggah file CSV atau coba 150 data contoh. Klik baris mana saja untuk membuka panel penjelasan di sebelah kanan.</p>
+
+            <div class="batch-top">
+              <div class="dropzone" id="dropzone" role="button" tabindex="0">
+                <input type="file" id="csv-file-input" accept=".csv" class="hidden" />
+                <div class="dropzone-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <strong id="dropzone-label">Tarik &amp; lepas file CSV di sini, atau klik untuk memilih</strong>
+                <span>Kolom wajib: TransactionAmount, AccountBalance, TransactionDuration, LoginAttempts, CustomerAge</span>
+              </div>
+
+              <div class="batch-actions">
+                <button type="button" class="btn btn-cream btn-full" id="btn-sample-batch">Coba 150 Data Contoh</button>
+                <a class="btn btn-dark btn-full" href="/api/template" download>Unduh Contoh Format CSV</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="batch-results" class="hidden">
+            <div class="kpi-grid" id="batch-kpis"></div>
+
+            <div class="toolbar">
+              <div class="filter-group" id="batch-filters" role="tablist">
+                <button type="button" class="filter-btn active" data-filter="Semua">Semua</button>
+                <button type="button" class="filter-btn" data-filter="Mencurigakan">Mencurigakan</button>
+                <button type="button" class="filter-btn" data-filter="Perlu dicek">Perlu dicek</button>
+                <button type="button" class="filter-btn" data-filter="Aman">Aman</button>
+              </div>
+
+              <div class="toolbar-right">
+                <input type="search" id="batch-search" class="search-input" placeholder="Cari ID, kota, atau alasan..." />
+                <a id="btn-export-csv" class="btn btn-dark btn-sm" href="#" download>Unduh Hasil CSV</a>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Transaksi</th>
+                      <th>Nilai</th>
+                      <th>Jalur · Kota</th>
+                      <th>Skor waspada</th>
+                      <th>Status</th>
+                      <th>Alasan utama</th>
+                    </tr>
+                  </thead>
+                  <tbody id="batch-tbody"></tbody>
+                </table>
+              </div>
+              <div class="table-foot">
+                <span id="batch-foot-count"></span>
+                <span>Klik baris mana saja untuk detail →</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="batch-empty" class="result-empty" style="min-height:240px;">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <h3>Belum ada daftar transaksi</h3>
+            <p>Unggah file CSV di atas, atau tekan <strong>Coba 150 Data Contoh</strong> untuk langsung melihat antrian pemeriksaan.</p>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ANALITIK ==================== -->
+        <section id="view-insights" class="view">
+          <div class="kpi-grid" id="ov-kpis"></div>
+          <div class="grid-2" id="ov-charts"></div>
+        </section>
+
+        <!-- ==================== VIEW 5: TENTANG ==================== -->
+        <section id="view-about" class="view">
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="bento-card">
+              <div class="step-num">1</div>
+              <h3 class="bento-title">Belajar dari data acuan</h3>
+              <p class="bento-sub" id="about-step-1" style="margin-top:6px;">Strayline mempelajari seperti apa transaksi yang biasa terjadi dari ribuan transaksi contoh.</p>
+            </div>
+            <div class="bento-card">
+              <div class="step-num">2</div>
+              <h3 class="bento-title">Mengukur seberapa beda</h3>
+              <p class="bento-sub" style="margin-top:6px;">Transaksi baru dibandingkan dengan semuanya. Makin jarang pola angkanya ditemui, makin tinggi skor waspadanya (0–100).</p>
+            </div>
+            <div class="bento-card">
+              <div class="step-num">3</div>
+              <h3 class="bento-title">Menjelaskan alasannya</h3>
+              <p class="bento-sub" style="margin-top:6px;">Untuk setiap angka, Strayline menghitung seberapa turun skornya andai angka itu normal, lalu menampilkan faktor utamanya.</p>
+            </div>
+          </div>
+
+          <div class="bento-card" style="margin-bottom:18px;">
+            <h3 class="bento-title">Hal penting yang perlu diketahui</h3>
+            <ul class="limits-list">
+              <li><b>Skor waspada bukan bukti penipuan.</b> Datanya tidak memiliki label penipuan asli, sehingga skor hanya menunjukkan seberapa tidak biasa sebuah transaksi.</li>
+              <li><b>Yang memengaruhi skor hanya 5 hal:</b> nilai transaksi, saldo rekening, lama transaksi, jumlah percobaan login, dan usia nasabah. Jalur, jenis, dan kota dipakai sebagai keterangan saja.</li>
+              <li><b>Data pembanding berupa data contoh</b> (<span id="about-ref-count">2.399</span> transaksi dalam satu hari). Untuk produksi nyata, model perlu dilatih ulang memakai riwayat transaksi lembaga Anda.</li>
+              <li><b>Keputusan akhir tetap di tangan manusia.</b> Gunakan skor untuk menentukan urutan pemeriksaan.</li>
+            </ul>
+          </div>
+
+          <details class="disclosure">
+            <summary>Catatan untuk tim teknis (arsitektur &amp; model)</summary>
+            <div class="disclosure-body">
+              <p class="tech-text">
+                <strong>Mesin skor Strayline:</strong> <code>IsolationForest</code> (300 pohon) dilatih pada 6 fitur:
+                <code>TransactionAmount</code>, <code>AccountBalance</code>, <code>TransactionDuration</code>,
+                <code>LoginAttempts</code>, <code>CustomerAge</code>, dan rasio <code>AmountToBalance</code>.
+                Data dilatih <strong>tanpa membuang outlier</strong> karena outlier adalah target yang dicari.
+                Skor dikalibrasi menjadi persentil lalu dipetakan ke 0–100 (<code>100 × persentil⁴</code>; Perlu dicek ≥ 40, Mencurigakan ≥ 75).
+                Penjelasan faktor menggunakan analisis <em>what-if</em>.
+              </p>
+              <p class="tech-text">
+                <strong>Model riset awal (K-Means + Random Forest):</strong> notebook awal di folder <code>notebooks/</code>
+                mencapai akurasi uji 0,99. Namun evaluasi lanjutan menunjukkan klaster tersebut 100% ditentukan oleh
+                <code>Location</code> (43 dari 43 kota masing-masing masuk satu klaster; akurasi memakai fitur numerik saja 0,33),
+                karena <code>Location</code> di-label-encode menjadi angka sebelum K-Means. Model tersebut dipertahankan sebagai dokumentasi riset.
+              </p>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawer-title">Detail Transaksi</h3>
+      <button type="button" class="btn btn-dark btn-sm" id="drawer-close">Tutup</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

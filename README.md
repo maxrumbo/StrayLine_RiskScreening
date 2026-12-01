@@ -1,88 +1,88 @@
-# Transaction Anomaly & Fraud Detection Analysis
+<p align="left">
+  <img src="assets/logo.png" alt="Strayline Logo" width="56" />
+</p>
 
-This project builds an end-to-end machine learning pipeline for financial transaction segmentation and classification to support anomaly identification and fraud detection. It combines **unsupervised clustering (K-Means + PCA)** to discover customer transaction segments with **supervised classification (Decision Tree & Random Forest)** to predict those segments accurately.
+# Strayline
 
-## Project Structure
+> Catch what strays before it clears.
 
-```text
-RF-KMeans-FraudDetection-1/
-├── data/
-│   ├── data_clustering.csv                                  # Scaled dataset with cluster Target labels
-│   └── data_clustering_inverse.csv                          # Inverse-transformed dataset with Target labels
-├── images/
-│   ├── Correlation Matrix.png                               # EDA numerical feature correlation heatmap
-│   └── Feature Distribution.png                             # EDA numerical feature histograms
-├── models/
-│   ├── model_clustering.h5                                  # K-Means clustering model (k=3)
-│   ├── PCA_model_clustering.h5                              # K-Means model trained on 2D PCA features
-│   ├── decision_tree_model.h5                               # Baseline Decision Tree classifier
-│   ├── explore_randomforestclassifier_classification.h5     # Random Forest classifier (default)
-│   └── tuning_classification.h5                             # GridSearchCV-tuned Random Forest classifier
-├── notebooks/
-│   ├── [Clustering]_Final Submission.ipynb                  # Stage 1: EDA, preprocessing, K-Means & PCA
-│   └── [Klasifikasi]_Final Submission.ipynb                 # Stage 2: Encoding, classification & tuning
-├── src/
-│   └── predictor.py                                         # Reusable inference & preprocessing module
-├── app.py                                                   # Interactive Gradio web application
-├── requirements.txt
-└── README.md
+**Strayline** adalah aplikasi web yang menilai seberapa tidak biasa sebuah transaksi keuangan. Setiap transaksi mendapat **skor waspada 0–100**, status (**Aman** / **Perlu dicek** / **Mencurigakan**), saran tindakan, dan penjelasan faktor yang membuat skornya naik, dalam bahasa yang bisa dipahami non-teknis.
+
+```bash
+pip install -r requirements.txt
+python app.py        # lalu buka http://127.0.0.1:7860
 ```
 
-## Dataset Description
+## Fitur
 
-The raw dataset contains **2,537** transaction records across 16 attributes (cleaned to **1,945** rows after removing missing values, duplicates, identifier/date/IP columns, and IQR outliers):
-* **Transaction Data:** `TransactionAmount`, `TransactionDate`, `TransactionDuration`, `TransactionType` (Credit/Debit), `Location`.
-* **Account & User Data:** `AccountBalance`, `PreviousTransactionDate`, `LoginAttempts`, `CustomerAge`, `CustomerOccupation`.
-* **Technical Context:** `Channel` (Online/ATM/Branch), `DeviceID`, `IP Address`, `MerchantID`.
+| Tab | Fungsi |
+| :--- | :--- |
+| **Beranda** | Halaman pengantar yang memandu pengguna baru: penjelasan singkat, skala skor waspada, dan 3 contoh nyata siap klik |
+| **Cek Transaksi** | Periksa satu transaksi: skor waspada, status, saran tindakan, dan "Apa yang membuat skornya naik?" |
+| **Cek Banyak (CSV)** | Unggah file CSV, lihat daftar transaksi diurutkan dari yang paling mencurigakan, filter per status, unduh hasil |
+| **Ringkasan** | Gambaran umum data pembanding: sebaran status, perbandingan per jalur/jenis/pekerjaan, dan penyebab paling sering |
+| **Tentang** | Cara kerja dalam bahasa awam, batasan data, dan catatan teknis (terlipat) |
 
-## Workflow
+## Cara Kerja Singkat
 
-### Stage 1 — Unsupervised Clustering (`[Clustering]_Final Submission.ipynb`)
-1. **Exploratory Data Analysis (EDA):** Statistical summaries, correlation heatmap, numerical histograms, and boxplot of transaction amounts by occupation.
-2. **Data Cleaning & Preprocessing:** Missing value removal, duplicate removal, dropping non-predictive ID/Date/IP columns, `LabelEncoder` for categorical features, IQR outlier removal, `StandardScaler` normalization, and quantile binning (`AgeGroup`).
-3. **K-Means & PCA Modeling:** Optimal cluster selection using `KElbowVisualizer` (silhouette metric), K-Means clustering (`n_clusters=3`, Silhouette Score **0.50**), and 2D PCA cluster visualization & comparison model.
-4. **Cluster Interpretation & Export:** Inverse transformation back to original scales and export of labeled datasets (`Target`) to `data/`.
+1. **Belajar dari data:** Isolation Forest mempelajari pola transaksi "biasa" dari data pembanding (nominal, saldo, durasi, percobaan login, usia, dan rasio nominal terhadap saldo).
+2. **Mengukur kejanggalan:** skor mentah dikalibrasi ke persentil data pembanding lalu dipetakan ke 0–100. Ambang: Sedang ≥ 40, Tinggi ≥ 75.
+3. **Menjelaskan alasannya:** tiap fitur diganti dengan nilai mediannya (analisis *what-if*) dan penurunan skor dihitung sebagai kontribusi faktor tersebut.
 
-### Stage 2 — Supervised Classification (`[Klasifikasi]_Final Submission.ipynb`)
-1. **Feature Encoding:** One-Hot Encoding on the inverse-transformed clustering dataset (`data_clustering_inverse.csv`).
-2. **Data Splitting:** Stratified 80/20 train-test split (`1,556` training / `389` test samples).
-3. **Baseline Modeling:** Training a **Decision Tree Classifier** baseline.
-4. **Model Exploration:** Training an ensemble **Random Forest Classifier** for comparison.
-5. **Hyperparameter Tuning:** Optimizing Random Forest via 5-fold `GridSearchCV` (`n_estimators`, `max_depth`, `min_samples_split`).
+Model dilatih **tanpa membuang outlier**, karena outlier adalah hal yang dicari.
 
-## Visual Analysis Results (EDA)
+### Batasan
 
-### Correlation Matrix (Heatmap)
-Linear correlation between numerical variables in the dataset:
+- **Skor anomali bukan bukti penipuan.** Dataset tidak memiliki label fraud asli.
+- Hanya 5 angka yang memengaruhi skor: nominal, saldo, durasi, percobaan login, usia. Channel, lokasi, tipe transaksi, dan pekerjaan dipakai sebagai keterangan dan ringkasan.
+- Data pembanding berupa 2.399 transaksi contoh dalam satu hari. Untuk penggunaan nyata, latih ulang dengan data historis sendiri.
+
+### Format CSV untuk Pantau Transaksi
+
+Kolom wajib: `TransactionAmount`, `AccountBalance`, `TransactionDuration`, `LoginAttempts`, `CustomerAge`.
+Kolom opsional untuk keterangan: `TransactionID`, `Channel`, `Location`, `TransactionType`. Template ada di [assets/template_transaksi.csv](assets/template_transaksi.csv).
+
+## Struktur Proyek
+
+```text
+├── app.py                          # Backend FastAPI + REST API & web server
+├── assets/
+│   ├── logo.svg                    # Logo vektor presisi Strayline
+│   ├── logo.png                    # Logo PNG Strayline (512×512)
+│   ├── favicon.png                 # Favicon rounded-square (64×64)
+│   ├── index.html                  # Antarmuka web 5 halaman (Beranda, Cek, Batch, Ringkasan, Tentang)
+│   ├── style.css                   # Sistem desain 1-tone (kartu 16px, kontrol 10px)
+│   ├── app.js                      # Logika interaktif, drag-and-drop CSV, panel detail slide-over
+│   └── template_transaksi.csv      # Template unggahan CSV
+├── src/
+│   ├── risk_engine.py              # Skor anomali + penjelasan faktor (dipakai aplikasi)
+│   └── predictor.py                # Inferensi model riset awal (K-Means + RF)
+├── data/
+│   ├── transactions_raw.csv        # Data mentah (2.537 baris) untuk melatih skor anomali
+│   ├── data_clustering.csv         # Hasil clustering (riset awal)
+│   └── data_clustering_inverse.csv
+├── models/
+│   ├── risk_model.pkl              # Isolation Forest + kalibrasi (dipakai aplikasi)
+│   └── *.h5                        # Model riset awal (K-Means, PCA, Decision Tree, Random Forest)
+├── notebooks/                      # Notebook riset awal: clustering dan klasifikasi
+├── images/                         # Visualisasi EDA
+└── requirements.txt
+```
+
+Melatih ulang model skor anomali:
+
+```bash
+python -m src.risk_engine --train
+```
+
+## Riset Awal: K-Means + Random Forest
+
+Folder `notebooks/` berisi pipeline awal proyek ini: EDA, preprocessing, K-Means (`k=3`, Silhouette 0.50), lalu klasifikasi segmen dengan Decision Tree dan Random Forest (akurasi uji 0.96 dan 0.99).
+
+> [!IMPORTANT]
+> Analisis lanjutan menunjukkan klaster tersebut hampir sepenuhnya ditentukan oleh `Location`: ke-43 lokasi masing-masing masuk tepat satu klaster, dan Random Forest yang hanya memakai fitur angka akurat 0.33 (setara tebakan acak). Penyebabnya, `Location` di-`LabelEncoder` menjadi angka 0–42 sebelum masuk K-Means. Akurasi 0.99 itu mengukur seberapa baik model menebak kelompok kota, bukan perilaku transaksi atau fraud. Karena itu model ini **tidak dipakai** pada aplikasi Strayline; notebook dipertahankan sebagai dokumentasi proses belajar.
+
+Visualisasi EDA dari tahap tersebut:
+
 ![Correlation Matrix](images/Correlation%20Matrix.png)
-
-### Feature Distribution (Histograms)
-Frequency distribution of key numerical features prior to modeling:
 ![Feature Distribution](images/Feature%20Distribution.png)
-
-## Model Evaluation Results
-
-### Clustering
-| Model | Clusters (`k`) | Silhouette Score |
-| :--- | :---: | :---: |
-| **K-Means** | 3 | **0.50** (`0.4960`) |
-
-### Classification (Test Set — 389 samples)
-| Evaluation Metric | Decision Tree (Base) | Random Forest (Base) | Random Forest (Tuned) |
-| :--- | :---: | :---: | :---: |
-| **Accuracy** | 0.96 | **0.99** | **0.99** |
-| **Macro Avg Precision** | 0.95 | **0.99** | **0.99** |
-| **Macro Avg Recall** | 0.96 | **0.98** | **0.98** |
-| **Macro Avg F1-Score** | 0.95 | **0.99** | **0.99** |
-
-The **Random Forest** classifier significantly outperforms the Decision Tree baseline, reaching **99% accuracy** and **0.99 macro F1-score** on the test set.
-
-## How to Run
-
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Launch Jupyter and run the notebooks in order (working directory inside `notebooks/`):
-   1. `notebooks/[Clustering]_Final Submission.ipynb` — generates datasets in `data/` and clustering models in `models/`.
-   2. `notebooks/[Klasifikasi]_Final Submission.ipynb` — trains and evaluates classifiers using `data/data_clustering_inverse.csv` and saves models to `models/`.

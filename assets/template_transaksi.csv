@@ -1,0 +1,6 @@
+TransactionID,TransactionAmount,AccountBalance,TransactionDuration,LoginAttempts,CustomerAge,Channel,Location,TransactionType
+TX000001,14.09,5112.21,81.0,1.0,70.0,ATM,San Diego,Debit
+TX000002,376.24,13758.91,141.0,1.0,68.0,ATM,Houston,Debit
+TX000003,126.29,1122.35,56.0,1.0,19.0,Online,Mesa,Debit
+TX000004,184.5,8569.06,25.0,1.0,26.0,Online,Raleigh,Debit
+TX000006,92.15,781.68,172.0,1.0,18.0,ATM,Oklahoma City,Debit
