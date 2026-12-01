@@ -21,6 +21,9 @@ RF-KMeans-FraudDetection-1/
 ├── notebooks/
 │   ├── [Clustering]_Final Submission.ipynb                  # Stage 1: EDA, preprocessing, K-Means & PCA
 │   └── [Klasifikasi]_Final Submission.ipynb                 # Stage 2: Encoding, classification & tuning
+├── src/
+│   └── predictor.py                                         # Reusable inference & preprocessing module
+├── app.py                                                   # Interactive Gradio web application
 ├── requirements.txt
 └── README.md
 ```
