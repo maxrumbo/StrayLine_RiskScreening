@@ -66,15 +66,33 @@ function renderHomeFeed(query = "") {
     return;
   }
 
+  const ringR = 17;
+  const ringCirc = 2 * Math.PI * ringR;
+
   el.innerHTML = list
     .map((r) => {
-      const initials = (r.channel || "TX").slice(0, 2).toUpperCase();
-      const sign = r.transaction_type === "Credit" ? "+" : "-";
+      const isCredit = r.transaction_type === "Credit";
+      const sign = isCredit ? "+" : "-";
+      const dirClass = isCredit ? "in" : "out";
+      const dirTitle = isCredit ? "Dana masuk (Credit)" : "Dana keluar (Debit)";
+      const dirSvg = isCredit
+        ? `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>`
+        : `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      const dashOffset = ringCirc * (1 - Math.max(r.score, 6) / 100);
       const where = [r.channel, r.location].filter(Boolean).join(" · ");
+
       return `
         <div class="feed-row" data-feed-id="${esc(r.id)}">
           <div class="feed-left">
-            <span class="feed-avatar ${esc(r.tone)}">${esc(initials)}</span>
+            <div class="feed-ring" title="Skor waspada ${r.score} · ${dirTitle}">
+              <svg class="ring-svg" viewBox="0 0 42 42" aria-hidden="true">
+                <circle class="feed-ring-track" cx="21" cy="21" r="${ringR}" fill="none" stroke-width="3.4"></circle>
+                <circle class="feed-ring-prog ${esc(r.tone)}" cx="21" cy="21" r="${ringR}" fill="none" stroke-width="3.4"
+                        stroke-linecap="round" stroke-dasharray="${ringCirc.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
+              </svg>
+              <span class="feed-ring-num tnum">${r.score}</span>
+              <span class="feed-dir ${dirClass}">${dirSvg}</span>
+            </div>
             <div class="feed-info">
               <div class="feed-id">${esc(r.id)}</div>
               <div class="feed-meta">${esc(where)}</div>
@@ -82,7 +100,7 @@ function renderHomeFeed(query = "") {
           </div>
           <div class="feed-right">
             <div class="feed-amt tnum">${sign}${fmtMoney(r.amount)}</div>
-            <div class="feed-status ${esc(r.tone)} tnum">${esc(r.status)} · ${r.score}</div>
+            <div class="feed-status ${esc(r.tone)}">${esc(r.status)}</div>
           </div>
         </div>`;
     })

@@ -527,20 +527,51 @@ html, body {
   gap: 11px;
   min-width: 0;
 }
-.feed-avatar {
-  width: 40px;
-  height: 40px;
+.feed-ring {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.feed-ring svg.ring-svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+  transform: rotate(-90deg);
+}
+.feed-ring-track { stroke: var(--surface-3); }
+.feed-ring-prog.low { stroke: var(--sage); }
+.feed-ring-prog.mid { stroke: var(--sand); }
+.feed-ring-prog.high { stroke: var(--coral); }
+.feed-ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  pointer-events: none;
+}
+.feed-dir {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px solid var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
-  font-weight: 800;
-  flex-shrink: 0;
+  transition: border-color 140ms var(--ease);
 }
-.feed-avatar.low { background: var(--sage-soft); color: var(--sage); }
-.feed-avatar.mid { background: var(--sand-soft); color: var(--sand); }
-.feed-avatar.high { background: var(--coral-soft); color: var(--coral); }
+.feed-row:hover .feed-dir { border-color: var(--surface-2); }
+.feed-dir.in { color: var(--sage); }
+.feed-dir.out { color: var(--ink-2); }
 .feed-info { min-width: 0; }
 .feed-id {
   font-size: 0.88rem;
