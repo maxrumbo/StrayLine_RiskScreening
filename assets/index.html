@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Strayline — Risk Screening</title>
-  <link rel="icon" type="image/png" href="/assets/favicon.png?v=2" />
-  <link rel="shortcut icon" type="image/png" href="/assets/favicon.png?v=2" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=3" />
+  <link rel="shortcut icon" type="image/png" href="/assets/favicon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/style.css?v=5" />
 </head>
 <body>
   <div class="shell">
@@ -17,7 +17,9 @@
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" class="brand" data-nav="home" aria-label="Strayline Home">
-          <img src="/assets/logo.png?v=2" alt="Strayline" class="brand-logo" />
+          <span class="brand-logo-wrap">
+            <img src="/assets/logo.png?v=3" alt="Strayline" class="brand-logo" />
+          </span>
           <span class="brand-text">
             <span class="brand-name">Strayline</span>
             <span class="brand-sub">Risk Screening</span>
@@ -34,7 +36,7 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" class="btn btn-cream" style="height:52px;padding:0 28px;font-size:0.92rem;" data-nav="batch">Impor Data</button>
+        <button type="button" class="btn btn-cream top-import-btn" data-nav="batch">Impor Data</button>
         <button type="button" class="top-circle-btn" data-nav="about" title="Panduan &amp; Tentang Strayline" aria-label="Panduan dan Tentang">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9" />
@@ -46,7 +48,7 @@
     </header>
 
     <div class="app-body">
-      <!-- Floating Pill Icon Rail (Left) -->
+      <!-- Floating Pill Icon Rail (Left on desktop, bottom dock on mobile) -->
       <aside class="rail" aria-label="Navigasi utama">
         <div class="rail-pill">
           <button type="button" class="rail-btn active" data-nav="home" data-tip="Dashboard" aria-label="Dashboard">
@@ -54,12 +56,14 @@
               <path d="M3 10.5L12 3l9 7.5" />
               <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
             </svg>
+            <span class="rail-lbl">Beranda</span>
           </button>
           <button type="button" class="rail-btn" data-nav="cek" data-tip="Cek Transaksi" aria-label="Cek Transaksi">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
               <path d="M9 12l2 2 4-4" />
             </svg>
+            <span class="rail-lbl">Cek</span>
           </button>
           <button type="button" class="rail-btn" data-nav="batch" data-tip="Impor Data" aria-label="Impor Data">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -67,6 +71,7 @@
               <line x1="3" y1="10" x2="21" y2="10" />
               <line x1="9" y1="10" x2="9" y2="20" />
             </svg>
+            <span class="rail-lbl">Impor</span>
           </button>
         </div>
 
@@ -77,6 +82,7 @@
               <line x1="12" y1="20" x2="12" y2="4" />
               <line x1="6" y1="20" x2="6" y2="14" />
             </svg>
+            <span class="rail-lbl">Analitik</span>
           </button>
           <button type="button" class="rail-btn" data-nav="about" data-tip="Tentang" aria-label="Tentang">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -84,6 +90,7 @@
               <line x1="12" y1="16" x2="12" y2="12" />
               <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
+            <span class="rail-lbl">Info</span>
           </button>
         </div>
       </aside>
@@ -382,53 +389,164 @@
 
         <!-- ==================== VIEW 5: TENTANG ==================== -->
         <section id="view-about" class="view">
-          <div class="grid-3" style="margin-bottom:18px;">
-            <div class="bento-card">
-              <div class="step-num">1</div>
-              <h3 class="bento-title">Belajar dari data acuan</h3>
-              <p class="bento-sub" id="about-step-1" style="margin-top:6px;">Strayline mempelajari seperti apa transaksi yang biasa terjadi dari ribuan transaksi contoh.</p>
-            </div>
-            <div class="bento-card">
-              <div class="step-num">2</div>
-              <h3 class="bento-title">Mengukur seberapa beda</h3>
-              <p class="bento-sub" style="margin-top:6px;">Transaksi baru dibandingkan dengan semuanya. Makin jarang pola angkanya ditemui, makin tinggi skor waspadanya (0–100).</p>
-            </div>
-            <div class="bento-card">
-              <div class="step-num">3</div>
-              <h3 class="bento-title">Menjelaskan alasannya</h3>
-              <p class="bento-sub" style="margin-top:6px;">Untuk setiap angka, Strayline menghitung seberapa turun skornya andai angka itu normal, lalu menampilkan faktor utamanya.</p>
-            </div>
-          </div>
-
-          <div class="bento-card" style="margin-bottom:18px;">
-            <h3 class="bento-title">Hal penting yang perlu diketahui</h3>
-            <ul class="limits-list">
-              <li><b>Skor waspada bukan bukti penipuan.</b> Datanya tidak memiliki label penipuan asli, sehingga skor hanya menunjukkan seberapa tidak biasa sebuah transaksi.</li>
-              <li><b>Yang memengaruhi skor hanya 5 hal:</b> nilai transaksi, saldo rekening, lama transaksi, jumlah percobaan login, dan usia nasabah. Jalur, jenis, dan kota dipakai sebagai keterangan saja.</li>
-              <li><b>Data pembanding berupa data contoh</b> (<span id="about-ref-count">2.399</span> transaksi dalam satu hari). Untuk produksi nyata, model perlu dilatih ulang memakai riwayat transaksi lembaga Anda.</li>
-              <li><b>Keputusan akhir tetap di tangan manusia.</b> Gunakan skor untuk menentukan urutan pemeriksaan.</li>
-            </ul>
-          </div>
-
-          <details class="disclosure">
-            <summary>Catatan untuk tim teknis (arsitektur &amp; model)</summary>
-            <div class="disclosure-body">
-              <p class="tech-text">
-                <strong>Mesin skor Strayline:</strong> <code>IsolationForest</code> (300 pohon) dilatih pada 6 fitur:
-                <code>TransactionAmount</code>, <code>AccountBalance</code>, <code>TransactionDuration</code>,
-                <code>LoginAttempts</code>, <code>CustomerAge</code>, dan rasio <code>AmountToBalance</code>.
-                Data dilatih <strong>tanpa membuang outlier</strong> karena outlier adalah target yang dicari.
-                Skor dikalibrasi menjadi persentil lalu dipetakan ke 0–100 (<code>100 × persentil⁴</code>; Perlu dicek ≥ 40, Mencurigakan ≥ 75).
-                Penjelasan faktor menggunakan analisis <em>what-if</em>.
-              </p>
-              <p class="tech-text">
-                <strong>Model riset awal (K-Means + Random Forest):</strong> notebook awal di folder <code>notebooks/</code>
-                mencapai akurasi uji 0,99. Namun evaluasi lanjutan menunjukkan klaster tersebut 100% ditentukan oleh
-                <code>Location</code> (43 dari 43 kota masing-masing masuk satu klaster; akurasi memakai fitur numerik saja 0,33),
-                karena <code>Location</code> di-label-encode menjadi angka sebelum K-Means. Model tersebut dipertahankan sebagai dokumentasi riset.
+          <div class="about-header">
+            <div>
+              <h2 class="about-title">Tentang Strayline</h2>
+              <p class="about-sub">
+                Catch what strays before it clears · Data acuan <span class="tnum" id="about-ref-count">2.399</span> transaksi
               </p>
             </div>
-          </details>
+            <button type="button" class="icon-circle flip-all-btn" id="btn-flip-all" title="Balik semua kartu" aria-label="Balik semua kartu" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flashcard-grid" id="about-flashcards">
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">01</span>
+                    <span class="fc-cat">Cara Kerja</span>
+                  </div>
+                  <strong class="fc-q">Bagaimana Strayline memberi skor pada transaksi?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">01</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    Strayline mempelajari pola wajar dari <span class="js-ref-count tnum">2.399</span> transaksi acuan memakai <code>IsolationForest</code> (300 pohon). Makin jarang pola sebuah transaksi ditemui, makin tinggi skor waspadanya (0–100).
+                  </div>
+                  <span class="fc-foot">Unsupervised · Tanpa label penipuan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">02</span>
+                    <span class="fc-cat">Rentang Skor</span>
+                  </div>
+                  <strong class="fc-q">Apa arti status Aman, Perlu dicek, dan Mencurigakan?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">02</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    <strong>0–39 Aman:</strong> pola wajar, dapat langsung diproses.<br />
+                    <strong>40–74 Perlu dicek:</strong> ada angka menyimpang, tinjau singkat.<br />
+                    <strong>75–100 Mencurigakan:</strong> pola jarang ditemui, tahan &amp; konfirmasi.
+                  </div>
+                  <span class="fc-foot">Kalibrasi persentil · 100 × p⁴</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">03</span>
+                    <span class="fc-cat">Sinyal Input</span>
+                  </div>
+                  <strong class="fc-q">Data apa saja yang memengaruhi skor?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">03</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    Hanya 5 input numerik: <strong>nilai transaksi</strong>, <strong>saldo rekening</strong> (plus rasio nilai/saldo), <strong>lama transaksi</strong>, <strong>percobaan login</strong>, dan <strong>usia nasabah</strong>.
+                  </div>
+                  <span class="fc-foot">Jalur, jenis, &amp; kota hanya keterangan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">04</span>
+                    <span class="fc-cat">Penjelasan</span>
+                  </div>
+                  <strong class="fc-q">Dari mana alasan penyebab skor naik dihitung?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">04</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    Melalui simulasi <em>what-if</em>: Strayline menguji seberapa turun skor jika masing-masing angka diubah ke nilai normalnya (median), lalu mengurutkan faktor terbesarnya.
+                  </div>
+                  <span class="fc-foot">What-if median comparison</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">05</span>
+                    <span class="fc-cat">Batasan</span>
+                  </div>
+                  <strong class="fc-q">Apakah skor tinggi berarti pasti penipuan?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">05</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    Bukan. Data acuan (<span class="js-ref-count tnum">2.399</span> transaksi 1 hari) tidak punya label fraud asli. Skor hanya menandai anomali agar analis bisa memprioritaskan antrian pemeriksaan.
+                  </div>
+                  <span class="fc-foot">Keputusan akhir tetap di manusia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">06</span>
+                    <span class="fc-cat">Arsitektur</span>
+                  </div>
+                  <strong class="fc-q">Kenapa tidak memakai model K-Means di notebook awal?</strong>
+                  <span class="fc-hint">Klik kartu untuk lihat jawaban ↻</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-meta">
+                    <span class="fc-num tnum">06</span>
+                    <span class="fc-cat">Kembali ↺</span>
+                  </div>
+                  <div class="fc-a">
+                    Evaluasi lanjutan menemukan klaster <code>K-Means</code> 100% terdorong oleh label-encoding <code>Location</code> (43/43 kota = 1 klaster; akurasi fitur numerik saja 0,33). Notebook disimpan sebagai dokumentasi riset.
+                  </div>
+                  <span class="fc-foot">Aktif: IsolationForest tanpa buang outlier</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -447,6 +565,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/app.js"></script>
+  <script src="/assets/app.js?v=5"></script>
 </body>
 </html>

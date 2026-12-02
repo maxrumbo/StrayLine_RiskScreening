@@ -724,6 +724,43 @@ async function init() {
     if (e.key === "Escape") closeDrawer();
   });
 
+  // About flashcards
+  const cards = $$("#about-flashcards .flashcard");
+  const flipAllBtn = $("#btn-flip-all");
+  const syncFlipBtn = () => {
+    if (!flipAllBtn || cards.length === 0) return;
+    const allFlipped = cards.every((c) => c.classList.contains("flipped"));
+    const label = allFlipped ? "Tutup semua kartu" : "Balik semua kartu";
+    flipAllBtn.classList.toggle("is-flipped", allFlipped);
+    flipAllBtn.setAttribute("title", label);
+    flipAllBtn.setAttribute("aria-label", label);
+    flipAllBtn.setAttribute("aria-pressed", String(allFlipped));
+  };
+  cards.forEach((card) => {
+    const toggleCard = () => {
+      const flipped = card.classList.toggle("flipped");
+      card.setAttribute("aria-pressed", String(flipped));
+      syncFlipBtn();
+    };
+    card.addEventListener("click", toggleCard);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCard();
+      }
+    });
+  });
+  if (flipAllBtn) {
+    flipAllBtn.addEventListener("click", () => {
+      const targetState = !cards.every((c) => c.classList.contains("flipped"));
+      cards.forEach((card) => {
+        card.classList.toggle("flipped", targetState);
+        card.setAttribute("aria-pressed", String(targetState));
+      });
+      syncFlipBtn();
+    });
+  }
+
   // Fetch metadata & hydrate selects + presets
   const resp = await fetch("/api/meta");
   const meta = await resp.json();
@@ -772,8 +809,11 @@ async function init() {
 
   // About counts
   const refStr = meta.reference_count.toLocaleString("id-ID");
-  $("#about-step-1").textContent = `Strayline mempelajari seperti apa transaksi yang biasa terjadi dari ${refStr} transaksi contoh.`;
-  $("#about-ref-count").textContent = refStr;
+  const aboutRef = $("#about-ref-count");
+  if (aboutRef) aboutRef.textContent = refStr;
+  $$(".js-ref-count").forEach((el) => {
+    el.textContent = refStr;
+  });
 
   refreshQuickCheck();
   await loadOverview();

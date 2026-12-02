@@ -369,6 +369,14 @@ app = FastAPI(title=f"{APP_NAME} — {TAGLINE}", version="2.0.0")
 app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
 
 
+@app.middleware("http")
+async def _no_stale_assets(request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/assets/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.get("/", response_class=HTMLResponse)
 def index() -> HTMLResponse:
     html_file = ASSETS_DIR / "index.html"
